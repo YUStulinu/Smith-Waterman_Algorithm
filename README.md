@@ -185,3 +185,7 @@ The full list of 21 references is in the report.
 ## License
 
 [MIT](LICENSE)
+
+---
+
+[Commit history](https://github.com/YUStulinu/Smith-Waterman_Algorithm/commits/main/) · [Contributors](https://github.com/YUStulinu/Smith-Waterman_Algorithm/graphs/contributors)
