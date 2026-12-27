@@ -52,6 +52,7 @@
             "request": "launch",
             "module": "unittest",
             "args": ["discover", "-s", "tests", "-v"],
+            "subProcess": false,
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         },
