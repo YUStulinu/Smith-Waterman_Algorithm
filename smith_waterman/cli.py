@@ -69,7 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     output = parser.add_argument_group("output")
     output.add_argument("--show-matrix", action="store_true", help="print the dynamic programming matrices")
     output.add_argument("--show-substitution", action="store_true", help="print the substitution matrix")
-    output.add_argument("--all", action="store_true", help="print every optimal alignment, not only the first")
+    output.add_argument("--all", action="store_true", help="print one optimal alignment for each cell with the best score")
     output.add_argument("--width", type=positive_int, default=60, help="alignment columns per line (default 60)")
     output.add_argument("--list-matrices", action="store_true", help="list the built-in matrices and exit")
     return parser

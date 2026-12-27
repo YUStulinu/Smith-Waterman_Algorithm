@@ -22,7 +22,7 @@ It was written as the exam project (topic 4) for the Bioinformatics course of my
   - nucleotides: `IDENTITY` (your own match / mismatch scores), `TRANSITION_TRANSVERSION`, `NUC.4.4`
   - amino acids: `BLOSUM45`, `BLOSUM50`, `BLOSUM62`, `BLOSUM80`, `BLOSUM90`, `PAM30`, `PAM70`, `PAM250`
   - any other matrix from a file in NCBI format
-- **Every optimal alignment** is reported when the best score is reached in several cells (`--all`; the GUI lists them when there are at most 100, otherwise the first one and their number).
+- **Several optimal alignments**: one for each cell that holds the best score (`--all`; the GUI lists them when there are at most 100, otherwise the first one and their number).
 - **Statistics**: identities, positives, gaps and the aligned region in each sequence.
 - **FASTA input**, automatic DNA/protein detection, RNA accepted (U is aligned as T).
 - **GUI**: the DP matrix with the traceback path highlighted; click a cell to see its recurrence with the actual values. The alignment runs in a background thread, so the window stays responsive on long sequences.
@@ -96,7 +96,7 @@ Run `python main.py` with no arguments for an interactive mode, `python main.py 
 | `--gap-extend`, `-e` | e: penalty for extending a gap (affine only) |
 | `--show-matrix` | print the matrices S (and Gb, Ga for affine gaps) |
 | `--show-substitution` | print the substitution matrix |
-| `--all` | print every optimal alignment |
+| `--all` | print one optimal alignment for each cell with the best score |
 
 Penalties are positive numbers that are subtracted from the score.
 
