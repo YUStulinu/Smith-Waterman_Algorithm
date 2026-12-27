@@ -112,15 +112,18 @@ class Examples(GuiTestCase):
         self.assertIn("Score:       2", self.app.report.get("1.0", "end"))
 
     def test_every_example_matches_the_library(self):
-        for index, (label, a, b, matrix, gap, d, e) in enumerate(gui.EXAMPLES):
+        for index, (label, a, b, matrix, match, mismatch, gap, d, e) in enumerate(gui.EXAMPLES):
             with self.subTest(label):
                 self.choose_example(index)
-                expected = smith_waterman(a, b, get_matrix(matrix), int(d), int(e) if gap == "affine" else None)
+                scores = get_matrix(matrix, int(match), int(mismatch))
+                expected = smith_waterman(a, b, scores, int(d), int(e) if gap == "affine" else None)
                 self.assertEqual(self.app.result.best_score, expected.best_score)
                 self.assertEqual(self.app.result.gap_model, gap)
                 self.assertEqual(self.app.matrix_var.get(), matrix)
                 self.assertEqual(len(self.app.result.alignments), len(expected.alignments))
                 self.assertIn(f"Best score: {expected.best_score}", self.app.status_var.get())
+        self.choose_example(1)
+        self.assertEqual(self.app.result.best_score, 13)    # the lab example, as in the report
 
     def test_example_label_follows_the_sequences(self):
         label, a, b = gui.EXAMPLES[0][:3]

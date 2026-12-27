@@ -32,14 +32,14 @@ MAX_DRAWN_CELLS = 70 * 70
 MAX_LISTED_ALIGNMENTS = 100     # more are only counted: listing 360000 froze the window for seconds
 CELL = 38
 
-# (label, sequence a, sequence b, matrix, gap model, d, e)
+# (label, sequence a, sequence b, matrix, match, mismatch, gap model, d, e); match and mismatch only matter for IDENTITY
 EXAMPLES = [
-    ("Course example (DNA, linear)", "ATCTGA", "TGCA", "IDENTITY", "linear", "2", ""),
-    ("Lab example (DNA, linear)", "TGTTACGG", "GGTTGACTA", "IDENTITY", "linear", "1", ""),
-    ("Transitions vs transversions", "GATTACAGGT", "CGACTGCAGA", "TRANSITION_TRANSVERSION", "linear", "3", ""),
-    ("Linear vs affine: try both", "ACGTTTGACCATGCA", "ACGTTTCATGCA", "IDENTITY", "affine", "3", "1"),
-    ("Protein, BLOSUM50 (Durbin et al.)", "HEAGAWGHEE", "PAWHEAE", "BLOSUM50", "linear", "8", ""),
-    ("Protein, BLOSUM62, affine", "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQ", "KTAYIAKQRSFVKSHFQLEERLG", "BLOSUM62", "affine", "10", "1"),
+    ("Course example (DNA, linear)", "ATCTGA", "TGCA", "IDENTITY", "1", "-1", "linear", "2", ""),
+    ("Lab example (DNA, linear)", "TGTTACGG", "GGTTGACTA", "IDENTITY", "3", "-3", "linear", "2", ""),
+    ("Transitions vs transversions", "GATTACAGGT", "CGACTGCAGA", "TRANSITION_TRANSVERSION", "1", "-1", "linear", "3", ""),
+    ("Linear vs affine: try both", "ACGTTTGACCATGCA", "ACGTTTCATGCA", "IDENTITY", "1", "-1", "affine", "3", "1"),
+    ("Protein, BLOSUM50 (Durbin et al.)", "HEAGAWGHEE", "PAWHEAE", "BLOSUM50", "1", "-1", "linear", "8", ""),
+    ("Protein, BLOSUM62, affine", "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQ", "KTAYIAKQRSFVKSHFQLEERLG", "BLOSUM62", "1", "-1", "affine", "10", "1"),
 ]
 
 
@@ -251,7 +251,7 @@ class App(tk.Tk):
     def load_example(self, example: tuple) -> None:
         if self.busy:
             return
-        label, a, b, matrix, gap, gap_open, gap_extend = example
+        label, a, b, matrix, match, mismatch, gap, gap_open, gap_extend = example
         self.example_box.set(label)
         self.custom_matrix = None
         self.type_var.set("auto")
@@ -259,8 +259,8 @@ class App(tk.Tk):
         self.set_sequence("b", b)
         self.refresh_matrix_choices()
         self.matrix_var.set(matrix)
-        self.match_var.set("1")
-        self.mismatch_var.set("-1")
+        self.match_var.set(match)
+        self.mismatch_var.set(mismatch)
         self.gap_var.set(gap)
         self.on_matrix_changed(suggest=False)
         self.extend_entry.configure(state="normal" if gap == "affine" else "disabled")
